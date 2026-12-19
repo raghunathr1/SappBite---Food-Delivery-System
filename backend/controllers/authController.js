@@ -118,7 +118,63 @@ const loginUser = async (req, res) => {
     }
 };
 
+const getMyProfile = async (req, res) => {
+    try{
+        return res.status(200).json({
+        success:true,
+        message:'Profile Fetched',
+        user:req.user
+    })
+    }
+    catch(error){
+        return res.status(400).json({
+            success:false,
+            message:error.message
+        })
+    }
+}
+const updateMyProfile = async (req, res) => {
+    try {
+        const { name, email, phone, address } = req.body;
+
+        const updates = {};
+
+        if (name !== undefined) updates.name = name;
+        if (email !== undefined) updates.email = email;
+        if (phone !== undefined) updates.phone = phone;
+        if (address !== undefined) updates.address = address;
+
+        if (Object.keys(updates).length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide details to update"
+            });
+        }
+
+        const updatedUser = await User.findByIdAndUpdate(
+            req.user._id,
+            { $set: updates },
+            { new: true, runValidators: true }
+        ).select("-password");
+
+        res.status(200).json({
+            success: true,
+            message: "Profile updated successfully",
+            user: updatedUser
+        });
+
+    } catch (error) {
+        res.status(error.code === 11000 ? 409 : 400).json({
+            success: false,
+            message: error.code === 11000
+                ? "Email already exists"
+                : error.message
+        });
+    }
+};
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    getMyProfile,
+    updateMyProfile
 };

@@ -3,7 +3,7 @@ const cors = require('cors')
 const dotenv = require('dotenv')
 const connectDB = require('./config/db')
 const authRoutes = require('./routes/authRoutes')
-
+const foodRouts = require('./routes/foodRoutes')
 dotenv.config()
 const app = express()
 
@@ -22,6 +22,7 @@ app.get('/',(req, res)=>{
 })
 
 app.use('/api/auth', authRoutes)
+app.use('/api/foods', foodRouts)
 
 
 const PORT = process.env.PORT || 5000;
