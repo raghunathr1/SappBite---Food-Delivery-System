@@ -1,18 +1,11 @@
 const express = require('express');
 const router = express.Router();
+const upload = require('../middleware/uploadMiddleware');
 
-const {
-    addFood,
-    getFood,
-    getSingleFood,
-    updateFood,
-    deleteFood
-} = require('../controllers/foodController');
+const {uploadFoodImage} = require('../controllers/uploadController');
+const {addFood, getFood, getSingleFood, updateFood, deleteFood} = require('../controllers/foodController');
 
-const {
-    protect,
-    adminOnly
-} = require('../middleware/authMiddleware');
+const {protect, adminOnly} = require('../middleware/authMiddleware');
 
 // Get All Foods
 router.get('/', getFood);
@@ -28,5 +21,14 @@ router.patch('/:id', protect, adminOnly, updateFood);
 
 // Delete Food (Admin Only)
 router.delete('/:id', protect, adminOnly, deleteFood);
+
+// Upload Food Image (Admin Only)
+router.post(
+    '/upload-image',
+    protect,
+    adminOnly,
+    upload.single('image'),
+    uploadFoodImage
+);
 
 module.exports = router;
