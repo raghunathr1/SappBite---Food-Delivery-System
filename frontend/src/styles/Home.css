@@ -19,14 +19,6 @@
     padding: 20px 0;
 }
 
-.hero-label,
-.section-label {
-    color: red;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
 .hero-content h1 {
     margin-top: 25px;
     font-size: clamp(45px, 5vw, 68px);
@@ -454,5 +446,65 @@
 
     .food-card-image {
         height: 220px;
+    }
+}
+
+/* Compact Home Page Sections */
+
+.popular-food-section {
+    padding: 45px 0 60px;
+}
+
+.category-section {
+    padding: 55px 0;
+}
+
+/* Category Cards */
+
+.category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.category-card {
+    height: 190px;
+}
+
+/* Popular Food Cards */
+
+.food-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.food-card-image {
+    height: 165px;
+}
+
+.food-card-content {
+    padding: 14px;
+}
+
+.food-card-content h3 {
+    font-size: 16px;
+}
+
+.food-card-content p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.food-card-bottom {
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .category-card {
+        height: 155px;
     }
 }

@@ -64,10 +64,6 @@ function Home() {
 
                     <div className="hero-content">
 
-                        <span className="hero-label">
-                            GOOD FOOD, GOOD MOOD
-                        </span>
-
                         <h1>
                             Cravings don't
                             <br />
