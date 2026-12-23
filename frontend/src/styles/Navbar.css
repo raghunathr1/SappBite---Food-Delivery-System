@@ -1,0 +1,122 @@
+.navbar-wrapper{
+    width: 100%;
+    background-color: rgb(245, 241, 235);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid black;
+}
+.navbar{
+    max-width: 1200px;
+    height: 76px;
+    margin: auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar-logo{
+    font-size: 28px;
+    font-weight: 800;
+    color: rgb(252, 3, 15);
+    text-decoration: none;
+}
+.navbar-logo span{
+    color: rgb(57, 11, 224)
+}
+.nav-links{
+    display: flex;
+    align-items: center;
+    gap:10px;
+}
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: black;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    color:rgba(236, 8, 8, 0.945);
+}
+
+nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.login-btn{
+    padding: 11px 24px;
+    border-radius: 25px;
+    background: rgb(8, 8, 8);
+    color: red;
+    text-decoration: none;
+    font-weight: 600;
+}
+.login-btn:hover {
+    background: rgb(240, 10, 10);
+    color: black;
+}
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+    color:red;
+}
+
+
+@media (max-width: 768px) {
+    .navbar {
+        height: 68px;
+        padding: 0 18px;
+    }
+
+    .navbar-logo {
+        font-size: 25px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: #ffffff;
+        padding: 12px 24px;
+        border-top: 1px solid #eeeeee;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.06);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 14px 0;
+    }
+
+    .nav-actions {
+        gap: 14px;
+    }
+
+    .login-btn {
+        padding: 9px 17px;
+        font-size: 14px;
+    }
+}
