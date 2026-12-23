@@ -1,7 +1,58 @@
+import { useState, useEffect } from 'react';
 import {FiArrowUpRight, FiClock, FiMapPin} from 'react-icons/fi';
+import api from '../services/api';
 import '../styles/Home.css';
 
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+
 function Home() {
+
+    const [foods, setFoods] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    // Fetch Foods from Backend
+    useEffect(() => {
+
+        const fetchFoods = async () => {
+            try {
+                setLoading(true);
+                setError('');
+
+                const response = await api.get('/foods');
+
+                if (response.data.success) {
+                    setFoods(response.data.foods || []);
+                } else {
+                    setError('Unable to fetch food items');
+                }
+
+            } catch (error) {
+                setError(
+                    error.response?.data?.message ||
+                    'Unable to connect to the server'
+                );
+
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchFoods();
+
+    }, []);
+
+    // Get Complete Image URL
+    const getImageUrl = (img) => {
+
+        if (!img) return '';
+
+        if (img.startsWith('http')) {
+            return img;
+        }
+
+        return `${BACKEND_URL}${img}`;
+    };
 
     return (
         <main className="home-page">
@@ -11,7 +62,6 @@ function Home() {
 
                 <div className="hero-container container">
 
-                    {/* Left Content */}
                     <div className="hero-content">
 
                         <span className="hero-label">
@@ -26,11 +76,21 @@ function Home() {
                             should you.
                         </h1>
 
+                        <p>
+                            From your favourite comfort food to
+                            something new, discover delicious meals
+                            made for every moment.
+                        </p>
+
                         <div className="hero-actions">
 
                             <a href="#menu-categories" className="hero-primary">
                                 Explore Food <FiArrowUpRight />
                             </a>
+
+                            <span className="hero-note">
+                                Fresh choices. Easy ordering.
+                            </span>
 
                         </div>
 
@@ -50,8 +110,6 @@ function Home() {
 
                     </div>
 
-
-                    {/* Right Food Image */}
                     <div className="hero-image-section">
 
                         <div className="hero-image">
@@ -87,88 +145,175 @@ function Home() {
                                 WHAT ARE YOU CRAVING?
                             </span>
 
-                            <h2>
-                                Explore food categories
-                            </h2>
+                            <h2>Explore food categories</h2>
 
                             <p>
                                 Find something delicious for every craving.
                             </p>
                         </div>
 
-                        <a href="#menu-categories" className="view-all">
-                            View Categories <FiArrowUpRight />
-                        </a>
-
                     </div>
-
 
                     <div className="category-grid">
 
                         <div className="category-card">
-
                             <img
                                 src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80"
                                 alt="Pizza"
-                                loading="lazy"
                             />
-
                             <div className="category-overlay">
                                 <h3>Pizza</h3>
                                 <span>Explore collection</span>
                             </div>
-
                         </div>
 
-
                         <div className="category-card">
-
                             <img
                                 src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
                                 alt="Burger"
-                                loading="lazy"
                             />
-
                             <div className="category-overlay">
                                 <h3>Burgers</h3>
                                 <span>Explore collection</span>
                             </div>
-
                         </div>
 
-
                         <div className="category-card">
-
                             <img
                                 src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=600&q=80"
                                 alt="Biryani"
-                                loading="lazy"
                             />
-
                             <div className="category-overlay">
                                 <h3>Biryani</h3>
                                 <span>Explore collection</span>
                             </div>
-
                         </div>
 
-
                         <div className="category-card">
-
                             <img
                                 src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"
                                 alt="Desserts"
-                                loading="lazy"
                             />
-
                             <div className="category-overlay">
                                 <h3>Desserts</h3>
                                 <span>Explore collection</span>
                             </div>
-
                         </div>
 
                     </div>
+
+                </div>
+
+            </section>
+
+
+            {/* Popular Food Section */}
+            <section className="popular-food-section">
+
+                <div className="container">
+
+                    <div className="section-top">
+
+                        <div>
+                            <span className="section-label">
+                                FROM OUR KITCHEN
+                            </span>
+
+                            <h2>Popular Food Items</h2>
+
+                            <p>
+                                Discover delicious meals available on SappBite.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    {/* Loading */}
+                    {loading && (
+                        <p className="food-message">
+                            Loading food items...
+                        </p>
+                    )}
+
+
+                    {/* Error */}
+                    {!loading && error && (
+                        <p className="food-message food-error">
+                            {error}
+                        </p>
+                    )}
+
+
+                    {/* Empty Food List */}
+                    {!loading && !error && foods.length === 0 && (
+                        <p className="food-message">
+                            No food items available right now.
+                        </p>
+                    )}
+
+                    {/* Food Cards */}
+                    {!loading && !error && foods.length > 0 && (
+
+                        <div className="food-grid">
+
+                            {foods.map((food) => (
+
+                                <article className="food-card" key={food._id}>
+
+                                    <div className="food-card-image">
+
+                                        {food.img ? (
+                                            <img
+                                                src={getImageUrl(food.img)}
+                                                alt={food.name}
+                                                loading="lazy"
+                                            />
+                                        ) : (
+                                            <div className="food-no-image">
+                                                Image Not Available
+                                            </div>
+                                        )}
+
+                                        <span className="food-category">
+                                            {food.category}
+                                        </span>
+
+                                    </div>
+
+                                    <div className="food-card-content">
+
+                                        <h3>{food.name}</h3>
+
+                                        <p>{food.description}</p>
+
+                                        <div className="food-card-bottom">
+
+                                            <strong>
+                                                ₹{Number(food.price).toLocaleString('en-IN')}
+                                            </strong>
+
+                                            <span className={
+                                                food.isAvailable
+                                                    ? 'available'
+                                                    : 'unavailable'
+                                            }>
+                                                {food.isAvailable
+                                                    ? 'Available'
+                                                    : 'Unavailable'}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                            ))}
+
+                        </div>
+
+                    )}
 
                 </div>
 
