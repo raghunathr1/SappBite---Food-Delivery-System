@@ -27,6 +27,7 @@ app.post(
 );
 
 // Other Middleware
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 // Serve Uploaded Images
