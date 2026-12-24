@@ -16,6 +16,7 @@ function Login() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
+    // Handle Input Changes
     const handleChange = (e) => {
         const { name, value } = e.target;
 
@@ -25,6 +26,7 @@ function Login() {
         });
     };
 
+    // Handle Login
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -32,7 +34,10 @@ function Login() {
             setLoading(true);
             setError('');
 
-            await login(formData);
+            await login({
+                email: formData.email.trim(),
+                password: formData.password
+            });
 
             navigate('/');
 
@@ -89,6 +94,7 @@ function Login() {
                                 placeholder="Enter your email"
                                 value={formData.email}
                                 onChange={handleChange}
+                                autoComplete="email"
                                 required
                             />
 
@@ -107,6 +113,7 @@ function Login() {
                                 placeholder="Enter your password"
                                 value={formData.password}
                                 onChange={handleChange}
+                                autoComplete="current-password"
                                 required
                             />
 

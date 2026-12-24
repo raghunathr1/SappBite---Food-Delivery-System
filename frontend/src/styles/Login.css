@@ -16,8 +16,8 @@
     background: white;
     padding: 42px;
 
-    border: 1px solid lightgray;
-    border-radius: 6px;
+    border: 1px solid silver;
+    border-radius: 5px;
 }
 
 .login-label {
@@ -75,8 +75,6 @@
 
     color: black;
     font-size: 13px;
-
-    transition: border-color 0.2s ease;
 }
 
 .login-form-group input:focus {
@@ -90,7 +88,6 @@
 .login-submit {
     width: 100%;
     height: 48px;
-
     margin-top: 8px;
 
     border: none;
