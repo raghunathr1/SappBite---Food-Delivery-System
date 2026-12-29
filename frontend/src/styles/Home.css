@@ -508,3 +508,30 @@
         height: 155px;
     }
 }
+
+.home-add-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    margin-top: 14px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.home-add-btn:hover {
+    background: darkred;
+}
+
+.home-add-btn:disabled {
+    background: gray;
+    cursor: not-allowed;
+}

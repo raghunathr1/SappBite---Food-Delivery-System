@@ -1,19 +1,32 @@
 import { useState, useEffect } from 'react';
-import {FiArrowUpRight, FiClock, FiMapPin} from 'react-icons/fi';
+import {
+    FiArrowUpRight,
+    FiClock,
+    FiMapPin,
+    FiShoppingCart
+} from 'react-icons/fi';
+import { useNavigate } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import '../styles/Home.css';
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
 function Home() {
+    const navigate = useNavigate();
+    const { addToCart } = useCart();
+    const { isAuthenticated } = useAuth();
 
     const [foods, setFoods] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [addingId, setAddingId] = useState('');
+    const [cartMessage, setCartMessage] = useState('');
+    const [cartError, setCartError] = useState('');
 
     // Fetch Foods from Backend
     useEffect(() => {
-
         const fetchFoods = async () => {
             try {
                 setLoading(true);
@@ -26,25 +39,21 @@ function Home() {
                 } else {
                     setError('Unable to fetch food items');
                 }
-
             } catch (error) {
                 setError(
                     error.response?.data?.message ||
                     'Unable to connect to the server'
                 );
-
             } finally {
                 setLoading(false);
             }
         };
 
         fetchFoods();
-
     }, []);
 
     // Get Complete Image URL
     const getImageUrl = (img) => {
-
         if (!img) return '';
 
         if (img.startsWith('http')) {
@@ -54,16 +63,38 @@ function Home() {
         return `${BACKEND_URL}${img}`;
     };
 
+    // Add Food to Cart
+    const handleAddToCart = async (foodId) => {
+        if (!isAuthenticated) {
+            navigate('/login');
+            return;
+        }
+
+        try {
+            setAddingId(foodId);
+            setCartMessage('');
+            setCartError('');
+
+            await addToCart(foodId, 1);
+
+            setCartMessage('Food added to cart successfully!');
+        } catch (error) {
+            setCartError(
+                error.response?.data?.message ||
+                'Unable to add food to cart.'
+            );
+        } finally {
+            setAddingId('');
+        }
+    };
+
     return (
         <main className="home-page">
 
-            {/* Hero Section */}
             <section className="home-hero">
-
                 <div className="hero-container container">
 
                     <div className="hero-content">
-
                         <h1>
                             Cravings don't
                             <br />
@@ -79,7 +110,6 @@ function Home() {
                         </p>
 
                         <div className="hero-actions">
-
                             <a href="#menu-categories" className="hero-primary">
                                 Explore Food <FiArrowUpRight />
                             </a>
@@ -87,11 +117,9 @@ function Home() {
                             <span className="hero-note">
                                 Fresh choices. Easy ordering.
                             </span>
-
                         </div>
 
                         <div className="hero-info">
-
                             <div>
                                 <FiClock />
                                 <span>Easy Ordering</span>
@@ -101,41 +129,30 @@ function Home() {
                                 <FiMapPin />
                                 <span>Doorstep Delivery</span>
                             </div>
-
                         </div>
-
                     </div>
 
                     <div className="hero-image-section">
-
                         <div className="hero-image">
-
                             <img
                                 src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1100&q=85"
                                 alt="Freshly prepared pizza"
                             />
-
                         </div>
 
                         <div className="hero-image-caption">
                             <span>MADE FOR FOOD LOVERS</span>
                             <h3>Make every meal memorable.</h3>
                         </div>
-
                     </div>
 
                 </div>
-
             </section>
 
-
-            {/* Category Section */}
             <section className="category-section" id="menu-categories">
-
                 <div className="container">
 
                     <div className="section-top">
-
                         <div>
                             <span className="section-label">
                                 WHAT ARE YOU CRAVING?
@@ -147,7 +164,6 @@ function Home() {
                                 Find something delicious for every craving.
                             </p>
                         </div>
-
                     </div>
 
                     <div className="category-grid">
@@ -165,7 +181,7 @@ function Home() {
 
                         <div className="category-card">
                             <img
-                                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+                                src="https://images.unsplash.com/photo-1568901346375-23c9450c58bd?auto=format&fit=crop&w=600&q=80"
                                 alt="Burger"
                             />
                             <div className="category-overlay">
@@ -197,19 +213,13 @@ function Home() {
                         </div>
 
                     </div>
-
                 </div>
-
             </section>
 
-
-            {/* Popular Food Section */}
             <section className="popular-food-section">
-
                 <div className="container">
 
                     <div className="section-top">
-
                         <div>
                             <span className="section-label">
                                 FROM OUR KITCHEN
@@ -221,44 +231,45 @@ function Home() {
                                 Discover delicious meals available on SappBite.
                             </p>
                         </div>
-
                     </div>
 
+                    {cartMessage && (
+                        <p className="food-message">
+                            {cartMessage}
+                        </p>
+                    )}
 
-                    {/* Loading */}
+                    {cartError && (
+                        <p className="food-message food-error">
+                            {cartError}
+                        </p>
+                    )}
+
                     {loading && (
                         <p className="food-message">
                             Loading food items...
                         </p>
                     )}
 
-
-                    {/* Error */}
                     {!loading && error && (
                         <p className="food-message food-error">
                             {error}
                         </p>
                     )}
 
-
-                    {/* Empty Food List */}
                     {!loading && !error && foods.length === 0 && (
                         <p className="food-message">
                             No food items available right now.
                         </p>
                     )}
 
-                    {/* Food Cards */}
                     {!loading && !error && foods.length > 0 && (
-
                         <div className="food-grid">
 
                             {foods.map((food) => (
-
                                 <article className="food-card" key={food._id}>
 
                                     <div className="food-card-image">
-
                                         {food.img ? (
                                             <img
                                                 src={getImageUrl(food.img)}
@@ -274,17 +285,14 @@ function Home() {
                                         <span className="food-category">
                                             {food.category}
                                         </span>
-
                                     </div>
 
                                     <div className="food-card-content">
-
                                         <h3>{food.name}</h3>
 
                                         <p>{food.description}</p>
 
                                         <div className="food-card-bottom">
-
                                             <strong>
                                                 ₹{Number(food.price).toLocaleString('en-IN')}
                                             </strong>
@@ -298,21 +306,31 @@ function Home() {
                                                     ? 'Available'
                                                     : 'Unavailable'}
                                             </span>
-
                                         </div>
 
+                                        <button
+                                            type="button"
+                                            className="home-add-btn"
+                                            onClick={() => handleAddToCart(food._id)}
+                                            disabled={
+                                                !food.isAvailable ||
+                                                addingId === food._id
+                                            }
+                                        >
+                                            <FiShoppingCart />
+                                            {addingId === food._id
+                                                ? 'Adding...'
+                                                : 'Add to Cart'}
+                                        </button>
                                     </div>
 
                                 </article>
-
                             ))}
 
                         </div>
-
                     )}
 
                 </div>
-
             </section>
 
         </main>

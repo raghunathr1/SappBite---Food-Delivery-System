@@ -1,11 +1,17 @@
 import { useState, useEffect, useMemo } from 'react';
-import {FiSearch, FiSliders, FiArrowUpRight} from 'react-icons/fi';
+import { FiSearch, FiSliders, FiShoppingCart } from 'react-icons/fi';
+import { useNavigate } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import '../styles/Menu.css';
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
 
 function Menu() {
+    const navigate = useNavigate();
+    const { addToCart } = useCart();
+    const { isAuthenticated } = useAuth();
 
     const [foods, setFoods] = useState([]);
     const [search, setSearch] = useState('');
@@ -13,10 +19,12 @@ function Menu() {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [addingId, setAddingId] = useState('');
+    const [cartMessage, setCartMessage] = useState('');
+    const [cartError, setCartError] = useState('');
 
     // Fetch All Food Items
     useEffect(() => {
-
         const fetchFoods = async () => {
             try {
                 setLoading(true);
@@ -29,26 +37,21 @@ function Menu() {
                 } else {
                     setError('Unable to fetch food items');
                 }
-
             } catch (error) {
                 setError(
                     error.response?.data?.message ||
                     'Unable to connect to the server'
                 );
-
             } finally {
                 setLoading(false);
             }
         };
 
         fetchFoods();
-
     }, []);
-
 
     // Get Unique Food Categories
     const categories = useMemo(() => {
-
         const uniqueCategories = [
             ...new Set(
                 foods.map(food => food.category).filter(Boolean)
@@ -56,15 +59,11 @@ function Menu() {
         ];
 
         return ['All', ...uniqueCategories];
-
     }, [foods]);
-
 
     // Search and Category Filtering
     const filteredFoods = useMemo(() => {
-
         return foods.filter(food => {
-
             const matchesCategory =
                 selectedCategory === 'All' ||
                 food.category?.toLowerCase() === selectedCategory.toLowerCase();
@@ -77,15 +76,11 @@ function Menu() {
                 food.category?.toLowerCase().includes(searchText);
 
             return matchesCategory && matchesSearch;
-
         });
-
     }, [foods, search, selectedCategory]);
-
 
     // Get Complete Image URL
     const getImageUrl = (img) => {
-
         if (!img) return '';
 
         if (img.startsWith('http')) {
@@ -95,21 +90,38 @@ function Menu() {
         return `${BACKEND_URL}${img}`;
     };
 
+    // Add Food to Cart
+    const handleAddToCart = async (foodId) => {
+        if (!isAuthenticated) {
+            navigate('/login');
+            return;
+        }
+
+        try {
+            setAddingId(foodId);
+            setCartMessage('');
+            setCartError('');
+
+            await addToCart(foodId, 1);
+
+            setCartMessage('Food added to cart successfully!');
+        } catch (error) {
+            setCartError(
+                error.response?.data?.message ||
+                'Unable to add food to cart.'
+            );
+        } finally {
+            setAddingId('');
+        }
+    };
 
     return (
-
         <main className="menu-page">
-
-            {/* Menu Content */}
             <section className="menu-content">
-
                 <div className="container">
 
-                    {/* Search Section */}
                     <div className="menu-toolbar">
-
                         <div className="menu-search">
-
                             <FiSearch />
 
                             <input
@@ -128,24 +140,16 @@ function Menu() {
                                     Clear
                                 </button>
                             )}
-
                         </div>
 
                         <div className="menu-result-count">
                             <FiSliders />
-                            <span>
-                                {filteredFoods.length} Items
-                            </span>
+                            <span>{filteredFoods.length} Items</span>
                         </div>
-
                     </div>
 
-
-                    {/* Category Filters */}
                     <div className="menu-categories">
-
                         {categories.map(category => (
-
                             <button
                                 key={category}
                                 type="button"
@@ -158,15 +162,10 @@ function Menu() {
                             >
                                 {category}
                             </button>
-
                         ))}
-
                     </div>
 
-
-                    {/* Menu Heading */}
                     <div className="menu-section-heading">
-
                         <div>
                             <span>FRESHLY SELECTED</span>
                             <h2>Our Food Menu</h2>
@@ -175,53 +174,48 @@ function Menu() {
                         <p>
                             Showing {filteredFoods.length} of {foods.length} items
                         </p>
-
                     </div>
 
+                    {cartMessage && (
+                        <div className="menu-message">
+                            {cartMessage}
+                        </div>
+                    )}
 
-                    {/* Loading */}
+                    {cartError && (
+                        <div className="menu-message menu-error">
+                            {cartError}
+                        </div>
+                    )}
+
                     {loading && (
                         <div className="menu-message">
                             Loading delicious food...
                         </div>
                     )}
 
-
-                    {/* Error */}
                     {!loading && error && (
                         <div className="menu-message menu-error">
                             {error}
                         </div>
                     )}
 
-
-                    {/* Empty Food List */}
                     {!loading && !error && filteredFoods.length === 0 && (
                         <div className="menu-message">
-
                             <h3>No food items found</h3>
-
                             <p>
                                 Try another search or select a different category.
                             </p>
-
                         </div>
                     )}
 
-
-                    {/* Food Grid */}
                     {!loading && !error && filteredFoods.length > 0 && (
-
                         <div className="menu-food-grid">
-
                             {filteredFoods.map(food => (
-
                                 <article className="menu-food-card" key={food._id}>
 
                                     <div className="menu-food-image">
-
                                         {food.img ? (
-
                                             <img
                                                 src={getImageUrl(food.img)}
                                                 alt={food.name}
@@ -231,7 +225,6 @@ function Menu() {
                                                     e.currentTarget.nextElementSibling.style.display = 'flex';
                                                 }}
                                             />
-
                                         ) : null}
 
                                         <div
@@ -246,12 +239,9 @@ function Menu() {
                                         <span className="menu-food-category">
                                             {food.category}
                                         </span>
-
                                     </div>
 
-
                                     <div className="menu-food-details">
-
                                         <div className="menu-food-title">
                                             <h3>{food.name}</h3>
 
@@ -260,13 +250,9 @@ function Menu() {
                                             </span>
                                         </div>
 
-                                        <p>
-                                            {food.description}
-                                        </p>
-
+                                        <p>{food.description}</p>
 
                                         <div className="menu-food-footer">
-
                                             <span className={
                                                 food.isAvailable
                                                     ? 'menu-available'
@@ -277,30 +263,32 @@ function Menu() {
                                                     : 'Currently Unavailable'}
                                             </span>
 
-                                            <span className="menu-food-arrow">
-                                                <FiArrowUpRight />
-                                            </span>
-
+                                            <button
+                                                type="button"
+                                                className="menu-add-btn"
+                                                onClick={() => handleAddToCart(food._id)}
+                                                disabled={
+                                                    !food.isAvailable ||
+                                                    addingId === food._id
+                                                }
+                                            >
+                                                <FiShoppingCart />
+                                                {addingId === food._id
+                                                    ? 'Adding...'
+                                                    : 'Add to Cart'}
+                                            </button>
                                         </div>
-
                                     </div>
 
                                 </article>
-
                             ))}
-
                         </div>
-
                     )}
 
                 </div>
-
             </section>
-
         </main>
-
     );
-
 }
 
 export default Menu;
