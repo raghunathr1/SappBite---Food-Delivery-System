@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 const Cart = require('../models/Cart');
 const Food = require('../models/Food');
@@ -83,6 +84,8 @@ const addToCart = async (req, res) => {
         });
 
     } catch (error) {
+        console.error('Add To Cart Error:', error);
+
         res.status(500).json({
             success: false,
             message: error.message
@@ -245,5 +248,8 @@ const removeFromCart = async (req, res) => {
 };
 
 module.exports = {
-    addToCart, getCart, updateCartQuantity, removeFromCart
+    addToCart,
+    getCart,
+    updateCartQuantity,
+    removeFromCart
 };

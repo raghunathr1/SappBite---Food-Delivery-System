@@ -8,9 +8,7 @@ import '../styles/Navbar.css';
 function Navbar() {
 
     const [menuOpen, setMenuOpen] = useState(false);
-
     const { isAuthenticated, logout, user } = useAuth();
-
     const navigate = useNavigate();
 
     const closeMenu = () => {
