@@ -1,0 +1,273 @@
+.my-orders-container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.my-orders-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.my-orders-subtitle {
+    color: red;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.my-orders-header h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.my-orders-header p {
+    color: gray;
+}
+
+.my-orders-refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 17px;
+    background: white;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.my-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.my-order-card {
+    background: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.my-order-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid lightgray;
+}
+
+.my-order-label {
+    color: gray;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.my-order-top h3 {
+    margin: 5px 0;
+    font-size: 17px;
+}
+
+.my-order-top p {
+    color: gray;
+    font-size: 13px;
+}
+
+.order-status,
+.payment-status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending,
+.payment-pending {
+    background: beige;
+    color: darkorange;
+}
+
+.status-confirmed,
+.status-preparing {
+    background: lightblue;
+    color: darkblue;
+}
+
+.status-out_for_delivery {
+    background: lavender;
+    color: indigo;
+}
+
+.status-delivered,
+.payment-paid {
+    background: lightgreen;
+    color: darkgreen;
+}
+
+.status-cancelled,
+.payment-failed {
+    background: mistyrose;
+    color: darkred;
+}
+
+.payment-refunded {
+    background: lightgray;
+    color: black;
+}
+
+.my-order-items {
+    padding: 15px 0;
+}
+
+.my-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.my-order-item h4 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.my-order-item p {
+    color: gray;
+    font-size: 13px;
+}
+
+.my-order-item strong {
+    white-space: nowrap;
+}
+
+.my-order-delivery {
+    padding: 15px 0;
+    border-top: 1px solid lightgray;
+    border-bottom: 1px solid lightgray;
+}
+
+.my-order-delivery span,
+.my-order-bottom > div > span:first-child {
+    color: gray;
+    font-size: 13px;
+}
+
+.my-order-delivery p {
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.my-order-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 18px;
+}
+
+.my-order-bottom > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.my-order-total {
+    text-align: right;
+}
+
+.my-order-total strong {
+    font-size: 19px;
+    color: red;
+}
+
+.my-orders-empty,
+.my-orders-message {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.my-orders-empty svg {
+    font-size: 45px;
+    color: gray;
+}
+
+.my-orders-empty h2 {
+    margin: 15px 0 8px;
+}
+
+.my-orders-empty p {
+    color: gray;
+    line-height: 1.6;
+}
+
+.my-orders-menu-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: red;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.my-orders-error {
+    padding: 15px;
+    background: mistyrose;
+    color: darkred;
+    border-radius: 6px;
+}
+
+.my-orders-error button {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .my-orders-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .my-orders-header {
+        align-items: flex-start;
+    }
+
+    .my-orders-header h1 {
+        font-size: 26px;
+    }
+
+    .my-order-card {
+        padding: 15px;
+    }
+
+    .my-order-bottom {
+        align-items: flex-start;
+    }
+
+    .order-status {
+        text-align: center;
+    }
+}
+.view-order-details-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 16px;
+    background: red;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.view-order-details-btn:hover {
+    background: darkred;
+}

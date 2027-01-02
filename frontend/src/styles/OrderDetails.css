@@ -1,0 +1,166 @@
+.order-details-container {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.order-details-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    color: red;
+    text-decoration: none;
+}
+
+.order-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.order-details-header span {
+    color: red;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.order-details-header h1 {
+    margin: 8px 0;
+    font-size: 28px;
+}
+
+.order-details-header p {
+    color: gray;
+    font-size: 13px;
+}
+
+.order-details-icon {
+    font-size: 40px;
+    color: red;
+}
+
+.order-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.order-details-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+}
+
+.order-details-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.order-details-item,
+.order-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid lightgray;
+}
+
+.order-details-item h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.order-details-item p {
+    color: gray;
+    font-size: 13px;
+}
+
+.order-details-item strong {
+    white-space: nowrap;
+}
+
+.order-info-row span {
+    color: gray;
+    font-size: 14px;
+}
+
+.order-info-row strong {
+    font-size: 14px;
+    text-align: right;
+}
+
+.details-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.order-delivery-info {
+    margin-bottom: 15px;
+}
+
+.order-delivery-info span {
+    color: gray;
+    font-size: 13px;
+}
+
+.order-delivery-info p {
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.order-details-grand-total {
+    border-bottom: none;
+    padding-top: 18px;
+}
+
+.order-details-grand-total strong {
+    color: red;
+    font-size: 19px;
+}
+
+.order-details-message {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.order-details-message p {
+    color: gray;
+    margin: 12px 0;
+}
+
+.order-back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 18px;
+    background: red;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+    .order-details-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .order-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-details-header h1 {
+        font-size: 23px;
+    }
+
+    .order-details-card {
+        padding: 17px;
+    }
+}

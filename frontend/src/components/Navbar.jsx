@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import {FiShoppingBag, FiMenu, FiX, FiUser, FiLogOut} from 'react-icons/fi';
-
+import {FiShoppingBag, FiMenu, FiX, FiUser, FiLogOut, FiPackage} from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import '../styles/Navbar.css';
 
@@ -53,9 +52,15 @@ function Navbar() {
                     </NavLink>
 
                     {isAuthenticated && (
-                        <NavLink to="/profile" onClick={closeMenu}>
-                            <FiUser /> Profile
-                        </NavLink>
+                        <>
+                            <NavLink to="/my-orders" onClick={closeMenu}>
+                                <FiPackage /> My Orders
+                            </NavLink>
+
+                            <NavLink to="/profile" onClick={closeMenu}>
+                                <FiUser /> Profile
+                            </NavLink>
+                        </>
                     )}
 
                 </nav>
@@ -64,7 +69,11 @@ function Navbar() {
 
                     {!isAuthenticated ? (
 
-                        <Link to="/login" className="nav-login">
+                        <Link
+                            to="/login"
+                            className="nav-login"
+                            onClick={closeMenu}
+                        >
                             Login
                         </Link>
 
